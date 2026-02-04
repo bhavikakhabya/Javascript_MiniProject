@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CSV ⇄ JSON Converter</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h1>📊 CSV ⇄ JSON Converter</h1>
+    <p>Convert CSV ↔ JSON like a pro</p>
+  </div>
+
+  <div class="content">
+
+    <div class="format-selector">
+      <label><input type="radio" name="format" value="csvToJson" checked> CSV → JSON</label>
+      <label><input type="radio" name="format" value="jsonToCsv"> JSON → CSV</label>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('upload')">📁 Upload</button>
+      <button class="tab" onclick="switchTab('paste')">📝 Paste</button>
+    </div>
+
+    <div id="upload" class="tab-content active">
+      <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+        <h3>Click or drop file</h3>
+        <input type="file" id="fileInput" accept=".csv,.json">
+      </div>
+      <p id="fileName"></p>
+    </div>
+
+    <div id="paste" class="tab-content">
+      <textarea id="textInput" placeholder="Paste CSV or JSON here..."></textarea>
+    </div>
+
+    <button class="convert-btn" onclick="convertData()">🔄 Convert</button>
+
+    <div class="output-section">
+      <div class="output-header">
+        <h3>Output</h3>
+        <button onclick="copyOutput()">📋 Copy</button>
+      </div>
+      <pre id="output"></pre>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
